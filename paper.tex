@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Triviality of the Finite-Shock de Sitter Observer Commutant (PC-7985)}
+\author{Bo Chen\\ \small University of Hong Kong}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~1 of Cui and Kolchmeyer (\texttt{arXiv:2607.13665}), resolving PC-7985 affirmatively: in the two-copy chiral matter vacuum model with eikonal scattering operator $S = \exp(ix P_A \otimes P_B)$, every finite time advance $x < 0$ yields $\mathcal{A}_x' = \mathbb{C}1$ and hence $\mathcal{A}_x = B(H_A \otimes H_B)$. The proof recovers all outward translations of the late half-horizon algebra by sandwiching a dressed late observable with far-translated early operators and taking two sequential weak operator limits: first the translation limit (yielding a spectral convolution), then cyclic concentration of the early vacuum spectral measure at arbitrary nonnegative momentum, with norms controlled solely by the vacuum vector norm. We also provide a strengthened Ces\`aro-average proof requiring no absolute continuity of the translation generators, together with explicit boundary counterexamples when $x \ge 0$ or vacuum uniqueness fails.
+\end{abstract}
+
+\section{Main Result and Setup}
+
+Set $Q_j = -P_j \ge 0$, $U_j(t) = e^{itQ_j}$, and $\alpha_t^j = \operatorname{Ad} U_j(t)$ where $\operatorname{Ad} V(X) = VXV^*$. In the conventions of Cui and Kolchmeyer \cite{CK26} (\S2.2.1), $e^{itP}$ maps a field at $u$ to $u - t$, so $U_j(t)$ shifts support by $+t$. Write $M = \mathcal{A}_{0,A}$ and $N = \mathcal{A}_{0,B}$ for the bounded half-line von Neumann algebras on $U > 0$ and $V < 0$, respectively. Then
+\begin{equation}\label{eq:inclusions}
+\alpha_t^A(M) \subseteq M \quad (t \ge 0), \qquad \alpha_t^B(N) \subseteq N \quad (t \le 0).
+\end{equation}
+Define $S = \exp(ix P_A \otimes P_B) = \exp(ix Q_A \otimes Q_B)$ and $S^{1/2} = \exp(ix Q_A \otimes Q_B / 2)$ by joint spectral calculus. Under the dressing of \cite{CK26} (\S2.2.2),
+\begin{equation}\label{eq:Rdef}
+\mathcal{R} = S^{-1/2}\mathcal{A}_x S^{1/2} = \big((M \otimes 1) \cup \{D(b) : b \in N\}\big)'', \qquad D(b) = S^*(1 \otimes b)S.
+\end{equation}
+In the model of \cite{CK26} (\S\S2.2.1, 3.2.1):
+\begin{enumerate}
+\item The unit vacua $\Omega_A \in H_A$ and $\Omega_B \in H_B$ are cyclic and separating for $M$ and $N$, respectively. In particular $M'\Omega_A$ is dense in $H_A$: the orthogonal projection onto $\overline{M'\Omega_A}$ lies in $M$ and fixes $\Omega_A$, so separation forces it to be $1$.
+\item In each nontrivial copy, $Q_j$ has spectrum $[0,\infty)$ with $\ker Q_j = \mathbb{C}\Omega_j$ and absolutely continuous spectrum on $\Omega_j^\perp$ (measure $dq/(2\pi q)$ on $q > 0$ in each nonidentity sector). By Cauchy--Schwarz and the Riemann--Lebesgue lemma,
+\begin{equation}\label{eq:mixing}
+U_j(t) \longrightarrow |\Omega_j\rangle\langle\Omega_j| \quad \text{weakly as } t \to +\infty.
+\end{equation}
+If the common theory is one-dimensional (vacuum only), the claim holds immediately.
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+In the two-copy chiral vacuum model satisfying \eqref{eq:inclusions}, cyclic-separating vacua $\Omega_A,\Omega_B$, $\sigma(Q_j) = [0,\infty)$, $\ker Q_j = \mathbb{C}\Omega_j$, and \eqref{eq:mixing}, every finite $x < 0$ satisfies $\mathcal{A}_x' = \mathbb{C}1$ and $\mathcal{A}_x = B(H_A \otimes H_B)$.
+\end{theorem}
+
+\section{Weak Spectral Convolution Limit}
+
+Suppress the index $A$ in this section. Let $E$ be the spectral measure of $Q$, and set $\mu_\xi(L) = \langle \xi, E(L)\xi \rangle$ (linear in the second slot). Fix $a \in M$ and put $a_t = \alpha_t(a)$.
+
+\begin{lemma}\label{lem:conv}
+For every $\xi \in H$, $\mu_{a_t\xi} \Rightarrow \mu_\xi * \mu_{a\Omega}$ as $t \to +\infty$ against all bounded continuous functions on $\mathbb{R}$.
+\end{lemma}
+
+\begin{proof}
+Fix $s \in \mathbb{R}$ and put $C_s = a^*\alpha_s(a)$. For $t \ge \max(0,-s)$, \eqref{eq:inclusions} gives $\alpha_t(C_s) = a_t^* a_{t+s} \in M$. For $d,e \in M'$,
+\[
+\langle d\Omega, \alpha_t(C_s) e\Omega \rangle
+= \langle e^* d\Omega, U(t) C_s \Omega \rangle
+\longrightarrow \langle d\Omega, e\Omega \rangle \langle \Omega, C_s \Omega \rangle
+\]
+as $t \to +\infty$, by \eqref{eq:mixing} and $U(t)\Omega = \Omega$. Since $M'\Omega$ is dense and $\|\alpha_t(C_s)\| \le \|a\|^2$, we have $\alpha_t(C_s) \to \langle \Omega, C_s \Omega \rangle 1$ weakly. Hence for every $\xi \in H$ and $s \in \mathbb{R}$,
+\[
+\int e^{isq}\, d\mu_{a_t\xi}(q)
+= \langle \xi, \alpha_t(C_s) U(s)\xi \rangle
+\longrightarrow \langle \xi, U(s)\xi \rangle \langle a\Omega, U(s)a\Omega \rangle,
+\]
+the Fourier transform of $\mu_\xi * \mu_{a\Omega}$. Because the total masses are bounded by $\|a\|^2\|\xi\|^2$, Fourier inversion and dominated convergence yield convergence on $C_c^\infty(\mathbb{R})$, and uniform approximation extends this to $C_c(\mathbb{R})$. Evaluating at $s=0$ gives convergence of total masses; pairing with a compactly supported continuous cutoff equal to $1$ on a sufficiently large interval controls both tails and yields weak convergence on $C_b(\mathbb{R})$.
+\end{proof}
+
+\section{Recovering All Late Translations and Full-Line Irreducibility}
+
+Disintegrating $D(b) = S^*(1 \otimes b)S$ with respect to the spectral measure $E_A$ of $Q_A$ gives
+\begin{equation}\label{eq:Db}
+D(b) = \int E_A(dq) \otimes \alpha_{-xq}^B(b).
+\end{equation}
+
+\begin{proposition}\label{prop:late}
+For every $c \ge 0$ and $b \in N$, $D(\alpha_{-xc}^B(b)) \in \mathcal{R}$.
+\end{proposition}
+
+\begin{proof}
+Fix $b \in N$ and $a \in M$. For $t \ge 0$, $a_t \in M$ by \eqref{eq:inclusions}, so $X_t = (a_t^* \otimes 1)D(b)(a_t \otimes 1) \in \mathcal{R}$. For $\eta,\zeta \in H_B$, $f(q) = \langle \eta, \alpha_{-xq}^B(b)\zeta \rangle$ lies in $C_b(\mathbb{R})$ by strong continuity of $U_B$. By Lemma~\ref{lem:conv} and \eqref{eq:Db},
+\[
+\langle \xi \otimes \eta, X_t(\xi \otimes \zeta) \rangle
+= \int f(q)\, d\mu_{a_t\xi}(q)
+\longrightarrow \iint f(q+r)\, d\mu_\xi(q)\, d\mu_{a\Omega_A}(r).
+\]
+Define $b_a = \int \alpha_{-xr}^B(b)\, d\mu_{a\Omega_A}(r)$, which satisfies $\|b_a\| \le \|b\|\,\|a\Omega_A\|^2$. By \eqref{eq:Db}, the group law $\alpha_{-x(q+r)}^B = \alpha_{-xq}^B \circ \alpha_{-xr}^B$, and Fubini's theorem, the limit equals $\langle \xi \otimes \eta, D(b_a)(\xi \otimes \zeta) \rangle$. Complex polarization in $\xi$ and the uniform bound $\|X_t\| \le \|a\|^2\|b\|$ give $X_t \to D(b_a)$ weakly, so $D(b_a) \in \mathcal{R}$.
+
+Now fix $c \ge 0$. Choose unit vectors $v_n$ in the spectral subspace of $Q_A$ for $(c - 1/n, c + 1/n)$, and by cyclicity of $\Omega_A$ choose $a_n \in M$ with $\|a_n\Omega_A - v_n\| < 1/n$. For any $g \in C_b(\mathbb{R})$,
+\[
+\left|\int g\, d\mu_{a_n\Omega_A} - \int g\, d\mu_{v_n}\right| \le \|g\|_\infty \frac{2 + 1/n}{n},
+\]
+so $\mu_{a_n\Omega_A} \Rightarrow \delta_c$. Hence $b_{a_n} \to \alpha_{-xc}^B(b)$ weakly with uniformly bounded norms $\|b_{a_n}\| \le \|b\|(1 + 1/n)^2$. Tensoring with $1$ and conjugating by $S$ preserve bounded weak convergence, so $D(\alpha_{-xc}^B(b)) \in \mathcal{R}$. Because the limit $t \to +\infty$ is taken for each fixed $a_n$ before $n \to \infty$, no uniform bound on $\|a_n\|$ is needed.
+\end{proof}
+
+\begin{lemma}\label{lem:irred}
+For either half-line algebra $F \in \{M, N\}$, $L = \big(\bigcup_{t \in \mathbb{R}} \alpha_t(F)\big)'' = B(H)$.
+\end{lemma}
+
+\begin{proof}
+If $T \in L'$ and $b \in F$, then for all $t \in \mathbb{R}$,
+\[
+\langle T^*\Omega, U(t)b\Omega \rangle
+= \langle \Omega, T\alpha_t(b)\Omega \rangle
+= \langle \Omega, \alpha_t(b)T\Omega \rangle
+= \langle b^*\Omega, U(-t)T\Omega \rangle.
+\]
+The left-hand side is the Fourier transform of a finite complex measure supported on $[0,\infty)$, while the right-hand side is supported on $(-\infty,0]$. Uniqueness of Fourier transforms forces the common measure to be supported at $\{0\}$. Since $E(\{0\}) = |\Omega\rangle\langle\Omega|$, evaluating at $t=0$ gives $\langle T^*\Omega, b\Omega \rangle = \langle T^*\Omega, \Omega \rangle \langle \Omega, b\Omega \rangle$. Cyclicity yields $T^*\Omega \in \mathbb{C}\Omega$, and $T^* \in F'$ then forces $T^* \in \mathbb{C}1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Set $\mathcal{L} = S\mathcal{R}S^*$. Since $x < 0$, Proposition~\ref{prop:late} supplies all nonnegative translations of $N$, while \eqref{eq:inclusions} supplies all nonpositive translations. Lemma~\ref{lem:irred} gives $1 \otimes B(H_B) \subseteq \mathcal{L}$. Moreover, $\mathcal{L}$ contains
+\[
+S(a \otimes 1)S^* = \int \alpha_{xq}^A(a) \otimes E_B(dq) \qquad (a \in M).
+\]
+Any $T \in \mathcal{L}'$ commutes with $1 \otimes B(H_B)$, so $T = Y \otimes 1$ for some $Y \in B(H_A)$. Taking the expectation in any unit vector $w \in H_B$ of $[Y \otimes 1, S(a \otimes 1)S^*] = 0$ yields
+\[
+\left[Y,\; \int \alpha_{xq}^A(a)\, d\mu_w(q)\right] = 0 \qquad (a \in M).
+\]
+Choosing unit vectors $w_n$ in the spectral subspaces of $Q_B$ for $(c - 1/n, c + 1/n)$ and passing to the weak limit gives $[Y, \alpha_{xc}^A(a)] = 0$ for all $c \ge 0$ and $a \in M$. Taking $c = 0$ ($w = \Omega_B$) gives $[Y, a] = 0$ for all $a \in M$, hence $[Y, \alpha_t^A(a)] = 0$ for all $t \ge 0$ by \eqref{eq:inclusions}. Since $x < 0$, $\{xc : c \ge 0\} = (-\infty, 0]$, so $Y$ commutes with all translates of $M$. Lemma~\ref{lem:irred} forces $Y \in \mathbb{C}1$. Therefore $\mathcal{L}' = \mathbb{C}1$, and unitary equivalence together with the bicommutant theorem gives $\mathcal{A}_x' = \mathbb{C}1$ and $\mathcal{A}_x = B(H_A \otimes H_B)$. \hfill$\square$
+
+\section{General Ces\`aro-Average Strengthening and Boundary Checks}
+
+\begin{theorem}\label{thm:cesaro}
+Let $M \subseteq B(H_A)$ and $N \subseteq B(H_B)$ be von Neumann algebras with $\dim H_A, \dim H_B > 1$, and let $Q_j \ge 0$ be self-adjoint with $\ker Q_j = \mathbb{C}\Omega_j$ for cyclic separating unit vectors $\Omega_A,\Omega_B$ satisfying \eqref{eq:inclusions}. Without assuming absolute continuity of $Q_j$, every finite $x < 0$ satisfies $\mathcal{A}_x = B(H_A \otimes H_B)$.
+\end{theorem}
+
+\begin{proof}
+First, $\sigma(Q_A)$ and $\sigma(Q_B)$ are unbounded above: if $Q$ were bounded on a copy with half-line algebra $F$, then for $f \in F$ and $g \in F'$, the entire function $z \mapsto [e^{izQ}fe^{-izQ}, g]$ vanishes on a half-line and therefore identically, forcing $F = B(H)$ by Lemma~\ref{lem:irred} and contradicting separation of $\Omega$ (since $1 - |\Omega\rangle\langle\Omega| \neq 0$).
+
+Second, by the mean ergodic theorem, $\frac{1}{L}\int_0^L U_A(s)\, ds \to |\Omega_A\rangle\langle\Omega_A|$ strongly as $L \to +\infty$. For $C_t = a^*\alpha_t^A(a)$ and $h,k \in M'$, the bounded initial segment $0 \le s < \max(0,-t)$ has weight $O(1/L)$, so $\frac{1}{L}\int_0^L \alpha_s^A(C_t)\, ds \to \langle \Omega_A, C_t \Omega_A \rangle 1$ weakly. Hence $\frac{1}{L}\int_0^L \mu_{a_s\xi}\, ds \Rightarrow \mu_\xi * \mu_{a\Omega_A}$ by L\'evy's continuity theorem (or directly when the limiting mass is zero).
+
+Third, the weak Riemann integrals $\frac{1}{L}\int_0^L (a_s^* \otimes 1)D(b)(a_s \otimes 1)\, ds \in \mathcal{R}$ converge weakly to $D(b_a)$. Concentrating $\mu_{a_n\Omega_A} \Rightarrow \delta_c$ for any $c \in \sigma(Q_A)$ gives $D(\alpha_{-xc}^B(N)) \subseteq \mathcal{R}$. Given any $u \in \mathbb{R}$, unboundedness of $\sigma(Q_A)$ furnishes $c \in \sigma(Q_A)$ with $-xc \ge u$, and inward inclusion $\alpha_{u+xc}^B(N) \subseteq N$ then yields $D(\alpha_u^B(N)) \subseteq \mathcal{R}$. Thus $1 \otimes B(H_B) \subseteq S\mathcal{R}S^*$, and repeating the window argument on $Q_B$ with unbounded $\sigma(Q_B)$ and inward inclusion $\alpha_u^A(M) \subseteq \alpha_{xc}^A(M)$ ($u - xc \ge 0$) completes the proof.
+\end{proof}
+
+\begin{remark}[Sharp boundary checks]
+(i) For $x \ge 0$, $S(M \otimes 1)S^* \subseteq M \mathbin{\bar\otimes} B(H_B)$ by \eqref{eq:inclusions}, so $M' \otimes 1 \subseteq \mathcal{L}'$ gives a nonscalar commutant whenever $\dim H_A > 1$.
+(ii) Dropping vacuum uniqueness fails: replacing each copy by $H \otimes \mathbb{C}^2$, $F \mathbin{\bar\otimes} D_2$ ($D_2$ the diagonal $2 \times 2$ algebra), $Q \otimes 1$, and $\Omega \otimes (1,1)/\sqrt{2}$ preserves cyclicity, separation, and \eqref{eq:inclusions}, while the auxiliary rank-one diagonal projections commute with all dressed generators.
+(iii) The infinite-shock limit, quantized observer clocks, and higher-dimensional extensions lie outside the present statement.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{CK26}
+W.~Cui and D.~K.~Kolchmeyer, \emph{A de Sitter Anti-Scrambling Algebra}, arXiv:2607.13665 (2026).
+\bibitem{Muh26}
+B.~M\"uhlmann, \emph{Notes on de Sitter Space}, arXiv:2609.19454 (2026), \S8.5.
+\end{thebibliography}
+
+\end{document}

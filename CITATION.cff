@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this proof, please cite it as below."
+title: "Triviality of the Finite-Shock de Sitter Observer Commutant (PC-7985)"
+authors:
+  - family-names: Chen
+    given-names: Bo
+    affiliation: "University of Hong Kong"
+date-released: "2026-12-26"
+license: CC-BY-4.0
